@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yes&More — Living Operating Model</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#1a2e42;--navy-lt:#2b4a66;--sky:#3a7ca5;--warm:#e8e2d9;
+    --paper:#f2efe9;--white:#ffffff;--rust:#b5603b;--sage:#4a7c59;
+    --slate:#5a6e7f;--body:#3d3d3d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--body);font-family:'Nunito Sans',sans-serif;font-size:17px;line-height:1.7;overflow-x:hidden}
+
+  /* ── NAV ── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:0 3rem;height:72px;background:var(--white);border-bottom:1px solid rgba(26,46,66,.1);box-shadow:0 1px 12px rgba(26,46,66,.07)}
+  .nav-logo{font-weight:900;font-size:1.55rem;color:var(--navy);letter-spacing:-.02em;cursor:pointer}
+  .nav-links{display:flex;gap:1.8rem;list-style:none;align-items:center}
+  .nav-links a{font-size:.9rem;font-weight:600;color:var(--navy);text-decoration:none;transition:color .2s;cursor:pointer}
+  .nav-links a:hover{color:var(--sky)}
+
+  /* Language switcher */
+  .lang-switch{display:flex;align-items:center;gap:0;border:1.5px solid rgba(26,46,66,.2);border-radius:6px;overflow:hidden;margin-left:.5rem}
+  .lang-btn{padding:.28rem .65rem;font-size:.78rem;font-weight:800;letter-spacing:.05em;cursor:pointer;border:none;background:transparent;color:var(--slate);transition:all .2s;text-transform:uppercase}
+  .lang-btn.active{background:var(--navy);color:var(--white)}
+  .lang-btn:hover:not(.active){background:var(--paper);color:var(--navy)}
+
+  /* ── HERO ── */
+  #hero{min-height:90vh;position:relative;display:flex;align-items:flex-end;padding:0;overflow:hidden;margin-top:72px}
+  .hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80');background-size:cover;background-position:center 40%}
+  .hero-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,46,66,.82) 0%,rgba(26,46,66,.45) 50%,rgba(26,46,66,.25) 100%)}
+  .hero-content{position:relative;z-index:2;width:100%;padding:4rem 5vw 5rem;text-align:center}
+  .hero-badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);border-radius:40px;padding:.5rem 1.2rem;font-size:.8rem;font-weight:700;color:#fff;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
+  .hero-title{font-weight:900;font-size:clamp(2rem,5.5vw,3.8rem);color:#fff;line-height:1.15;text-shadow:0 2px 20px rgba(26,46,66,.4);max-width:900px;margin:0 auto 2rem;letter-spacing:-.02em}
+  .hero-sub{font-size:1.1rem;color:rgba(255,255,255,.92);max-width:560px;margin:0 auto 2.5rem;font-weight:400}
+  .hero-scroll{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700;color:rgba(255,255,255,.8);cursor:pointer;letter-spacing:.05em;text-transform:uppercase;transition:color .2s}
+  .hero-scroll:hover{color:#fff}
+
+  /* ── SECTIONS ── */
+  .section{padding:6rem 5vw}
+  .section-inner{max-width:1100px;margin:0 auto}
+  .section--white{background:var(--white)}
+  .section--paper{background:var(--paper)}
+  .eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);margin-bottom:.8rem;display:flex;align-items:center;gap:.7rem}
+  .eyebrow::before{content:'';display:inline-block;width:24px;height:3px;background:var(--sky);border-radius:2px;flex-shrink:0}
+  .heading-accent{display:flex;gap:1rem;align-items:flex-start}
+  .heading-accent-bar{width:4px;min-height:100%;background:var(--navy);border-radius:2px;flex-shrink:0;align-self:stretch}
+  .h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:var(--navy);line-height:1.2;letter-spacing:-.02em;margin-bottom:1.5rem}
+  .lead{font-size:1.05rem;line-height:1.8;color:var(--body);max-width:700px}
+  .lead strong{color:var(--navy);font-weight:700}
+
+  /* ── MISSIE ── */
+  .missie-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .missie-visual{background-image:url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&q=80');background-size:cover;background-position:center;border-radius:8px;height:400px;position:relative;overflow:hidden;box-shadow:0 8px 40px rgba(26,46,66,.18)}
+  .missie-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,46,66,.65) 0%,rgba(26,46,66,.15) 60%,transparent 100%);border-radius:8px}
+  .mv-label{position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;z-index:2;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+  .insp-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(74,124,89,.1);border:1px solid rgba(74,124,89,.25);border-radius:4px;padding:.4rem 1rem;margin-top:.5rem}
+  .insp-badge span{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
+
+  /* ── FOTO ── */
+  .foto-strip{display:grid;grid-template-columns:repeat(3,1fr);height:260px;overflow:hidden}
+  .foto-strip-item{position:relative;overflow:hidden}
+  .foto-strip-item img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 6s ease;filter:brightness(.88) saturate(1.1)}
+  .foto-strip-item:hover img{transform:scale(1)}
+  .foto-strip-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,46,66,.4) 0%,transparent 60%);pointer-events:none}
+  .foto-strip-caption{position:absolute;bottom:.9rem;left:1rem;right:1rem;z-index:2;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+  .foto-banner{width:100%;height:320px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .foto-banner-img{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);transition:transform 8s ease}
+  .foto-banner:hover .foto-banner-img{transform:scale(1)}
+  .foto-banner-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(26,46,66,.72) 0%,rgba(26,46,66,.35) 50%,rgba(26,46,66,.15) 100%)}
+  .foto-banner-content{position:relative;z-index:2;max-width:700px;padding:2rem 5vw;text-align:left;align-self:center;width:100%}
+  .foto-banner-tag{font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:.7rem}
+  .foto-banner-titel{font-weight:900;font-size:clamp(1.4rem,3vw,2.2rem);color:#fff;line-height:1.2;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(26,46,66,.4)}
+  .foto-banner-sub{font-size:.97rem;color:rgba(255,255,255,.82);margin-top:.7rem;line-height:1.6;max-width:480px}
+  .quote-banner{background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=75');background-size:cover;background-position:center 30%;background-attachment:fixed;padding:6rem 5vw;position:relative;text-align:center}
+  .quote-banner::before{content:'';position:absolute;inset:0;background:rgba(26,46,66,.78)}
+  .quote-banner-inner{position:relative;z-index:2;max-width:760px;margin:0 auto}
+  .quote-banner blockquote{font-family:'Merriweather',serif;font-style:italic;font-size:clamp(1.1rem,2.5vw,1.7rem);color:#fff;line-height:1.65;margin-bottom:1.5rem}
+  .quote-banner cite{font-size:.75rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.55);font-style:normal}
+
+  /* ── ORBIT ── */
+  .orbit-wrap{display:flex;flex-direction:column;align-items:center}
+  .orbit-stage{position:relative;width:min(640px,88vw);height:min(640px,88vw);margin:0 auto 2.5rem}
+  .orbit-ring{position:absolute;border-radius:50%;border:1.5px solid;top:50%;left:50%;transform:translate(-50%,-50%);animation:spinSlow linear infinite}
+  .ring-outer{width:100%;height:100%;border-color:rgba(26,46,66,.12);animation-duration:80s}
+  .ring-mid{width:67%;height:67%;border-color:rgba(58,124,165,.2);animation-duration:55s;animation-direction:reverse}
+  .ring-inner{width:37%;height:37%;border-color:rgba(74,124,89,.3);animation-duration:35s}
+  .orbit-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:17%;height:17%;min-width:70px;min-height:70px;border-radius:50%;background:var(--navy);border:3px solid var(--sky);display:flex;align-items:center;justify-content:center;text-align:center;z-index:10;box-shadow:0 0 0 6px rgba(26,46,66,.08),0 6px 24px rgba(26,46,66,.2)}
+  .orbit-center-text{font-weight:900;font-size:clamp(.5rem,1.4vw,.78rem);color:#fff;line-height:1.3}
+  .orbit-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:20}
+  .node-dot{width:clamp(38px,6.5vw,58px);height:clamp(38px,6.5vw,58px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(1.1rem,2.2vw,1.6rem);border:2px solid;transition:all .35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 2px 10px rgba(26,46,66,.1)}
+  .orbit-node:hover .node-dot{transform:scale(1.18);box-shadow:0 6px 24px rgba(26,46,66,.2)}
+  .node-label{font-size:clamp(.48rem,1.1vw,.62rem);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);margin-top:5px;text-align:center;max-width:78px;line-height:1.4;background:rgba(242,239,233,.9);padding:1px 4px;border-radius:3px}
+  .node-inst{background:rgba(26,46,66,.08);border-color:var(--navy);color:var(--navy)}
+  .node-inter{background:rgba(58,124,165,.1);border-color:var(--sky);color:var(--sky)}
+  .node-local{background:rgba(74,124,89,.1);border-color:var(--sage);color:var(--sage)}
+  .orbit-legend{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+  .legend-item{display:flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.06em}
+  .legend-dot{width:10px;height:10px;border-radius:50%;border:2px solid}
+  .ld-inst{border-color:var(--navy);background:rgba(26,46,66,.12)}
+  .ld-inter{border-color:var(--sky);background:rgba(58,124,165,.12)}
+  .ld-local{border-color:var(--sage);background:rgba(74,124,89,.12)}
+
+  /* Tooltip */
+  .tooltip{position:fixed;background:var(--navy);border-radius:8px;padding:1rem 1.4rem;max-width:280px;pointer-events:none;z-index:999;opacity:0;transition:opacity .2s;font-size:.85rem;line-height:1.6;color:rgba(255,255,255,.85);box-shadow:0 8px 32px rgba(26,46,66,.25)}
+  .tooltip.visible{opacity:1}
+  .tooltip-title{font-weight:800;font-size:.9rem;color:#fff;margin-bottom:.35rem}
+
+  /* ── KAPITALEN ── */
+  .kap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(26,46,66,.1);border:1px solid rgba(26,46,66,.1);border-radius:8px;overflow:hidden}
+  .kap-card{background:var(--white);padding:2.2rem 1.8rem;position:relative;transition:background .3s}
+  .kap-card:hover{background:rgba(232,226,217,.6)}
+  .kap-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+  .kap-icon{font-size:1.8rem;margin-bottom:.8rem;display:block}
+  .kap-naam{font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:.5rem;letter-spacing:-.01em}
+  .kap-desc{font-size:.85rem;color:var(--slate);line-height:1.6}
+  .k1::before{background:var(--navy)}.k2::before{background:var(--rust)}.k3::before{background:var(--sky)}
+  .k4::before{background:#7a9e5a}.k5::before{background:#8a6db5}.k6::before{background:var(--sage)}
+
+  /* ── TOEGANGSDEUREN ── */
+  .deuren-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1rem}
+  .deur-kaart{position:relative;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .4s cubic-bezier(.34,1.2,.64,1),box-shadow .4s;box-shadow:0 4px 20px rgba(26,46,66,.1);min-height:480px;display:flex;flex-direction:column}
+  .deur-kaart:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(26,46,66,.18)}
+  .deur-foto{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 6s ease}
+  .deur-kaart:hover .deur-foto{transform:scale(1.04)}
+  .deur-overlay{position:absolute;inset:0;transition:opacity .4s}
+  .deur-1 .deur-overlay{background:linear-gradient(160deg,rgba(74,124,89,.88) 0%,rgba(26,46,66,.75) 100%)}
+  .deur-2 .deur-overlay{background:linear-gradient(160deg,rgba(58,124,165,.88) 0%,rgba(26,46,66,.75) 100%)}
+  .deur-3 .deur-overlay{background:linear-gradient(160deg,rgba(26,46,66,.92) 0%,rgba(43,74,102,.8) 100%)}
+  .deur-nr{position:absolute;top:1.4rem;left:1.4rem;width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900;color:#fff;z-index:3;background:rgba(255,255,255,.15);backdrop-filter:blur(4px)}
+  .deur-icon-wrap{position:absolute;top:1rem;right:1.4rem;z-index:3;opacity:.55;font-size:2rem;transition:opacity .3s,transform .4s;transform-origin:left center}
+  .deur-kaart:hover .deur-icon-wrap{opacity:.9;transform:perspective(300px) rotateY(-25deg)}
+  .deur-content{position:relative;z-index:2;padding:1.4rem 1.5rem 1.8rem;margin-top:auto;display:flex;flex-direction:column;gap:.8rem}
+  .deur-cirkel-label{font-size:.65rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+  .deur-titel{font-weight:900;font-size:1.35rem;color:#fff;line-height:1.2;letter-spacing:-.02em}
+  .deur-wie{font-size:.82rem;font-weight:700;color:rgba(255,255,255,.75);line-height:1.5}
+  .deur-scheidlijn{height:1px;background:rgba(255,255,255,.25);margin:.3rem 0}
+  .deur-criteria{display:flex;flex-direction:column;gap:.45rem}
+  .deur-criterium{display:flex;align-items:flex-start;gap:.5rem;font-size:.8rem;color:rgba(255,255,255,.88);line-height:1.4}
+  .deur-criterium-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);flex-shrink:0;margin-top:.38rem}
+  .deur-rendement{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.15);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:.3rem .8rem;font-size:.72rem;font-weight:800;color:#fff;letter-spacing:.05em;margin-top:.3rem;align-self:flex-start}
+  .deuren-caption{margin-top:2.5rem;background:rgba(26,46,66,.05);border:1px solid rgba(26,46,66,.1);border-left:4px solid var(--sky);border-radius:0 8px 8px 0;padding:1.4rem 1.8rem;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start}
+  .deuren-caption-icon{font-size:1.8rem;line-height:1}
+  .deuren-caption-tekst{font-size:.92rem;line-height:1.7;color:var(--body)}
+  .deuren-caption-tekst strong{color:var(--navy);font-weight:800}
+
+  /* ── STROMEN ── */
+  .stroom-blok{margin-bottom:3rem}
+  .stroom-label{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+  .stroom-label::before{content:'';display:inline-block;width:20px;height:2px;background:var(--sky);border-radius:1px}
+  .stroom-track{display:flex;align-items:stretch;gap:0;background:var(--white);border:1px solid rgba(26,46,66,.1);border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(26,46,66,.06)}
+  .stroom-node{flex:1;padding:1.6rem 1.4rem;text-align:center;border-right:1px solid rgba(26,46,66,.08);transition:background .3s}
+  .stroom-node:last-child{border-right:none}
+  .stroom-node:hover{background:rgba(232,226,217,.5)}
+  .stroom-icon{font-size:1.6rem;margin-bottom:.5rem}
+  .stroom-naam{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:.4rem}
+  .stroom-desc{font-size:.8rem;color:var(--slate);line-height:1.5}
+  .stroom-pijl{display:flex;align-items:center;justify-content:center;padding:0 .3rem;color:rgba(26,46,66,.25);font-size:1rem;flex-shrink:0;font-weight:900;background:rgba(26,46,66,.03);border-right:1px solid rgba(26,46,66,.08);width:28px}
+  .vrij-box{background:rgba(181,96,59,.06);border:1px solid rgba(181,96,59,.2);border-left:4px solid var(--rust);border-radius:6px;padding:1.8rem 2rem;margin-top:2rem}
+  .vrij-box-titel{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:.8rem}
+
+  /* ── MANIFEST ── */
+  .manifest-intro{font-family:'Merriweather',serif;font-size:clamp(1.2rem,2.2vw,1.65rem);font-style:italic;color:var(--navy);line-height:1.6;padding-left:2rem;border-left:4px solid var(--navy);margin-bottom:3.5rem;max-width:780px}
+  .laloux-quote{background:rgba(74,124,89,.08);border-left:4px solid var(--sage);padding:1.4rem 1.8rem;margin:2rem 0 3rem;border-radius:0 6px 6px 0}
+  .laloux-quote p{font-family:'Merriweather',serif;font-style:italic;font-size:.97rem;color:var(--navy);line-height:1.75;margin-bottom:.6rem}
+  .laloux-attr{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
+  .blok-titel{font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:2rem;padding-bottom:.8rem;border-bottom:2px solid rgba(26,46,66,.12);display:flex;align-items:center;gap:.8rem}
+  .blok-titel-dot{width:8px;height:8px;border-radius:50%;background:var(--sky);flex-shrink:0}
+  .principe-rij{display:flex;gap:1.2rem;padding:1.2rem 0;border-bottom:1px solid rgba(26,46,66,.07);align-items:flex-start}
+  .principe-rij:last-child{border-bottom:none}
+  .principe-num{font-size:.7rem;font-weight:900;color:rgba(58,124,165,.6);min-width:2rem;padding-top:.25rem;letter-spacing:.05em}
+  .principe-tekst{font-size:.97rem;line-height:1.7;color:var(--body)}
+  .principe-tekst strong{color:var(--navy);font-weight:800}
+  .rollen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:.5rem}
+  .rol-kaart{background:var(--white);border:1px solid rgba(26,46,66,.1);border-radius:8px;padding:1.8rem;position:relative;overflow:hidden;transition:box-shadow .3s,transform .3s;box-shadow:0 2px 8px rgba(26,46,66,.06)}
+  .rol-kaart::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:8px 0 0 8px}
+  .rol-kaart:hover{box-shadow:0 8px 28px rgba(26,46,66,.12);transform:translateY(-3px)}
+  .rol-icon{font-size:1.7rem;margin-bottom:.8rem}
+  .rol-naam{font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:.3rem;letter-spacing:-.01em}
+  .rol-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.18rem .55rem;border-radius:3px;margin-bottom:.9rem}
+  .rol-desc{font-size:.84rem;line-height:1.65;color:var(--slate)}
+  .rk-kern::before{background:var(--navy)}.rk-kern .rol-badge{background:rgba(26,46,66,.1);color:var(--navy)}
+  .rk-local::before{background:var(--sage)}.rk-local .rol-badge{background:rgba(74,124,89,.12);color:var(--sage)}
+  .rk-inter::before{background:var(--sky)}.rk-inter .rol-badge{background:rgba(58,124,165,.12);color:var(--sky)}
+  .rk-inst::before{background:#5a6e7f}.rk-inst .rol-badge{background:rgba(90,110,127,.12);color:#5a6e7f}
+  .rk-vrij::before{background:var(--rust)}.rk-vrij .rol-badge{background:rgba(181,96,59,.12);color:var(--rust)}
+
+  /* ── FOOTER ── */
+  footer{background:var(--navy);color:rgba(255,255,255,.7);padding:4rem 5vw 3rem;text-align:center}
+  .footer-logo{font-weight:900;font-size:1.8rem;color:#fff;margin-bottom:.5rem;letter-spacing:-.02em}
+  .footer-tagline{font-size:.95rem;font-style:italic;color:rgba(255,255,255,.65);margin-bottom:2rem}
+  .footer-divider{width:40px;height:2px;background:rgba(255,255,255,.2);margin:0 auto 2rem;border-radius:1px}
+  .footer-note{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes spinSlow{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .anim-1{opacity:0;animation:fadeUp .7s .2s forwards}
+  .anim-2{opacity:0;animation:fadeUp .7s .4s forwards}
+  .anim-3{opacity:0;animation:fadeUp .7s .6s forwards}
+  .anim-4{opacity:0;animation:fadeUp .7s .8s forwards}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.zichtbaar{opacity:1;transform:translateY(0)}
+  .rd1{transition-delay:.05s}.rd2{transition-delay:.12s}.rd3{transition-delay:.19s}.rd4{transition-delay:.26s}
+
+  /* Language transition */
+  [data-nl],[data-en]{transition:opacity .25s}
+
+  @media(max-width:900px){.deuren-grid{grid-template-columns:1fr}.deur-kaart{min-height:380px}}
+  @media(max-width:768px){
+    nav{padding:0 1.2rem;height:60px}#hero{margin-top:60px}
+    .nav-links{gap:.8rem}.nav-links a{font-size:.78rem}
+    .missie-grid{grid-template-columns:1fr;gap:2.5rem}.missie-visual{height:220px}
+    .kap-grid{grid-template-columns:1fr 1fr}
+    .section{padding:4rem 1.4rem}
+    .foto-strip{grid-template-columns:1fr;height:auto}.foto-strip-item{height:200px}
+    .foto-banner{height:260px}
+    .quote-banner{background-attachment:scroll}
+    .stroom-track{flex-direction:column}.stroom-pijl{width:auto;padding:.4rem;border:none;border-bottom:1px solid rgba(26,46,66,.08)}
+  }
+</style>
+</head>
+<body>
+
+<div class="tooltip" id="tooltip">
+  <div class="tooltip-title" id="tt-titel"></div>
+  <div id="tt-body"></div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-logo">Yes<span>&</span>More</div>
+  <ul class="nav-links" id="nav-links">
+    <li><a onclick="scrollNaar('missie')" data-nl="Missie" data-en="Mission">Missie</a></li>
+    <li><a onclick="scrollNaar('model')" data-nl="Model" data-en="Model">Model</a></li>
+    <li><a onclick="scrollNaar('kapitalen')" data-nl="6 Kapitalen" data-en="6 Capitals">6 Kapitalen</a></li>
+    <li><a onclick="scrollNaar('toegangsdeuren')" data-nl="Toegangsdeuren" data-en="Access Doors">Toegangsdeuren</a></li>
+    <li><a onclick="scrollNaar('stromen')" data-nl="Stromen" data-en="Flows">Stromen</a></li>
+    <li><a onclick="scrollNaar('manifest')" data-nl="Manifest" data-en="Manifesto">Manifest</a></li>
+    <li>
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('nl')">NL</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge anim-1">
+      <span data-nl="✦ Levend Werkmodel · 2025" data-en="✦ Living Operating Model · 2025">✦ Levend Werkmodel · 2025</span>
+    </div>
+    <h1 class="hero-title anim-2">
+      <span data-nl="YesAndMore helpt regio's om projecten te verbinden tot investeerbare portfolio's met meervoudige waarde" data-en="YesAndMore helps regions connect projects into investable portfolios of multiple value">YesAndMore helpt regio's om projecten te verbinden tot investeerbare portfolio's met meervoudige waarde</span>
+    </h1>
+    <p class="hero-sub anim-3">
+      <span data-nl="Een levend samenwerkingsplatform dat samen eenvoudig maakt wat apart complex is." data-en="A living collaboration platform that makes simple together what is complex apart.">Een levend samenwerkingsplatform dat samen eenvoudig maakt wat apart complex is.</span>
+    </p>
+    <div class="anim-4">
+      <div class="hero-scroll" onclick="scrollNaar('missie')">
+        <span data-nl="Verken het model ↓" data-en="Explore the model ↓">Verken het model ↓</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MISSIE ══ -->
+<div id="missie" class="section section--white">
+  <div class="section-inner">
+    <div class="missie-grid">
+      <div class="reveal">
+        <div class="eyebrow"><span data-nl="Onze Missie" data-en="Our Mission">Onze Missie</span></div>
+        <div class="heading-accent" style="margin-bottom:1.5rem;">
+          <div class="heading-accent-bar"></div>
+          <h2 class="h2"><span data-nl="Wij maken regio's investeerbaar en veerkrachtig" data-en="We make regions investable and resilient">Wij maken regio's investeerbaar en veerkrachtig</span></h2>
+        </div>
+        <p class="lead"><span data-nl="Wij helpen regio's bouwen aan investeerbare, bestuurbare en uitvoerbare portfolio's. Door opgaven, projecten, partners en kapitaal met elkaar te verbinden." data-en="We help regions build investable, governable and executable portfolios. By connecting challenges, projects, partners and capital with each other.">Wij helpen regio's bouwen aan investeerbare, bestuurbare en uitvoerbare portfolio's. Door opgaven, projecten, partners en kapitaal met elkaar te verbinden.</span></p>
+        <br>
+        <p class="lead"><span data-nl="In een maatschappij van continue verandering staat de dominante manier van waardecreatie zwaar onder druk. <strong>Meervoudige waardecreatie</strong> — economisch, sociaal én ecologisch — is het antwoord: bewust en in samenhang, voor meerdere belanghebbenden, over de lange termijn." data-en="In a society of continuous change, the dominant mode of value creation is under heavy pressure. <strong>Multiple value creation</strong> — economic, social and ecological — is the answer: deliberate and interconnected, for multiple stakeholders, over the long term.">In een maatschappij van continue verandering staat de dominante manier van waardecreatie zwaar onder druk. <strong>Meervoudige waardecreatie</strong> — economisch, sociaal én ecologisch — is het antwoord: bewust en in samenhang, voor meerdere belanghebbenden, over de lange termijn.</span></p>
+        <br>
+        <div class="insp-badge"><span class="insp-badge-text" data-nl="✦ Geïnspireerd door Laloux · Holacracy · Design Lab" data-en="✦ Inspired by Laloux · Holacracy · Design Lab" style="font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)">✦ Geïnspireerd door Laloux · Holacracy · Design Lab</span></div>
+      </div>
+      <div class="reveal rd2">
+        <div class="missie-visual">
+          <div class="mv-label"><span data-nl="De Regiokamer — Platform voor meervoudige waardecreatie" data-en="The Regiokamer — Platform for multiple value creation">De Regiokamer — Platform voor meervoudige waardecreatie</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOTO STRIP ══ -->
+<div class="foto-strip">
+  <div class="foto-strip-item">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=75" alt="Landscape" loading="lazy">
+    <div class="foto-strip-caption"><span data-nl="Regio & Landschap" data-en="Region & Landscape">Regio & Landschap</span></div>
+  </div>
+  <div class="foto-strip-item">
+    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=75" alt="Collaboration" loading="lazy">
+    <div class="foto-strip-caption"><span data-nl="Samenwerking & Verbinding" data-en="Collaboration & Connection">Samenwerking & Verbinding</span></div>
+  </div>
+  <div class="foto-strip-item">
+    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&q=75" alt="Nature" loading="lazy">
+    <div class="foto-strip-caption"><span data-nl="Natuur & Kapitaal" data-en="Nature & Capital">Natuur & Kapitaal</span></div>
+  </div>
+</div>
+
+<!-- ══ MODEL ══ -->
+<div id="model" class="section section--paper">
+  <div class="section-inner">
+    <div class="section-header reveal" style="text-align:center;margin-bottom:4rem;">
+      <div class="eyebrow" style="justify-content:center;"><span data-nl="Organisatiearchitectuur" data-en="Organisational Architecture">Organisatiearchitectuur</span></div>
+      <h2 class="h2" style="text-align:center;max-width:600px;margin:0 auto;"><span data-nl="Drie Cirkels van Betrokkenheid" data-en="Three Circles of Engagement">Drie Cirkels van Betrokkenheid</span></h2>
+      <p class="lead" style="text-align:center;margin:1rem auto 0;max-width:580px;font-size:.95rem;color:var(--slate);">
+        <span data-nl="Iedere partner contracteert zich via de voor hem gepaste toegangsdeur. Samen vormen zij de sociale architectuur van de Regiokamer." data-en="Every partner contracts through their appropriate access door. Together they form the social architecture of the Regiokamer.">Iedere partner contracteert zich via de voor hem gepaste toegangsdeur. Samen vormen zij de sociale architectuur van de Regiokamer.</span>
+      </p>
+    </div>
+    <div class="orbit-wrap reveal rd2">
+      <div class="orbit-stage">
+        <div class="orbit-ring ring-outer"></div>
+        <div class="orbit-ring ring-mid"></div>
+        <div class="orbit-ring ring-inner"></div>
+        <div class="orbit-center"><div class="orbit-center-text">Regie&shy;kamer<br><span data-nl="Kern" data-en="Core">Kern</span></div></div>
+        <!-- Local -->
+        <div class="orbit-node" style="top:31%;left:50%;" data-nl-titel="Lokale Gemeenschap" data-nl-body="🚪 Lokale Toegangsdeur. Eigenaar van het probleem én de oplossing. Eindgebruiker, verbinder en begunstigde van het lokale revolverende fonds." data-en-titel="Local Community" data-en-body="🚪 Local Access Door. Owner of the problem and the solution. End-user, connector and beneficiary of the local revolving fund.">
+          <div class="node-dot node-local">🌱</div><div class="node-label"><span data-nl="Lokale Gem." data-en="Local Comm.">Lokale Gem.</span></div>
+        </div>
+        <div class="orbit-node" style="top:50%;left:69%;" data-nl-titel="Lokaal Bedrijf" data-nl-body="🚪 Lokale Toegangsdeur. Lokale ondernemers en coöperaties die bijdragen aan en profiteren van de regeneratieve portfolio." data-en-titel="Local Business" data-en-body="🚪 Local Access Door. Local entrepreneurs and cooperatives contributing to and benefiting from the regenerative portfolio.">
+          <div class="node-dot node-local">🏘️</div><div class="node-label"><span data-nl="Lokaal Bedrijf" data-en="Local Business">Lokaal Bedrijf</span></div>
+        </div>
+        <div class="orbit-node" style="top:69%;left:50%;" data-nl-titel="Lokaal Initiatief" data-nl-body="🚪 Lokale Toegangsdeur. Burgerinitiatieven en sociale ondernemers die de regeneratieve transitie van binnenuit dragen." data-en-titel="Local Initiative" data-en-body="🚪 Local Access Door. Citizens' initiatives and social entrepreneurs carrying the regenerative transition from within.">
+          <div class="node-dot node-local">🤝</div><div class="node-label"><span data-nl="Lokaal Init." data-en="Local Init.">Lokaal Init.</span></div>
+        </div>
+        <div class="orbit-node" style="top:50%;left:31%;" data-nl-titel="Lokale Overheid" data-nl-body="🚪 Lokale Toegangsdeur. Gemeenten met eigenaarschap over de lokale uitdaging en de regionale agenda." data-en-titel="Local Government" data-en-body="🚪 Local Access Door. Municipalities with ownership of the local challenge and the regional agenda.">
+          <div class="node-dot node-local">🏛️</div><div class="node-label"><span data-nl="Lokale Overheid" data-en="Local Gov.">Lokale Overheid</span></div>
+        </div>
+        <!-- Intermediary -->
+        <div class="orbit-node" style="top:18%;left:50%;" data-nl-titel="NGO / Impactorganisatie" data-nl-body="🚪 Intermediaire Toegangsdeur. Verbindt thematisch mandaat aan collega-organisaties — implementeert wat geen enkele partij alleen kan." data-en-titel="NGO / Impact Org" data-en-body="🚪 Intermediary Access Door. Connects thematic mandate to peer organisations — implements what no single party can do alone.">
+          <div class="node-dot node-inter">🌍</div><div class="node-label"><span data-nl="NGO / Impact" data-en="NGO / Impact">NGO / Impact</span></div>
+        </div>
+        <div class="orbit-node" style="top:50%;left:82%;" data-nl-titel="Regionale Financier" data-nl-body="🚪 Intermediaire Toegangsdeur. Regionale financiers die betrokken kapitaal inbrengen en hun impact verbinden en vermenigvuldigen." data-en-titel="Regional Funder" data-en-body="🚪 Intermediary Access Door. Regional funders bringing engaged capital, connecting and multiplying their impact.">
+          <div class="node-dot node-inter">💼</div><div class="node-label"><span data-nl="Reg. Financier" data-en="Reg. Funder">Reg. Financier</span></div>
+        </div>
+        <div class="orbit-node" style="top:82%;left:50%;" data-nl-titel="Kennispartner" data-nl-body="🚪 Intermediaire Toegangsdeur. Kennisinstellingen die intellectueel kapitaal inbrengen via jaarlijkse bijdragen aan de Regiokamer." data-en-titel="Knowledge Partner" data-en-body="🚪 Intermediary Access Door. Knowledge institutions bringing intellectual capital through annual contributions to the Regiokamer.">
+          <div class="node-dot node-inter">🔬</div><div class="node-label"><span data-nl="Kennispartner" data-en="Knowledge">Kennispartner</span></div>
+        </div>
+        <div class="orbit-node" style="top:50%;left:18%;" data-nl-titel="Overheidsinstantie" data-nl-body="🚪 Intermediaire Toegangsdeur. Provincies en ministeries die beleid, legitimiteit en governance-kapitaal inbrengen." data-en-titel="Government Agency" data-en-body="🚪 Intermediary Access Door. Provinces and ministries bringing policy, legitimacy and governance capital.">
+          <div class="node-dot node-inter">⚖️</div><div class="node-label"><span data-nl="Overheid" data-en="Gov. Agency">Overheid</span></div>
+        </div>
+        <!-- Institutional -->
+        <div class="orbit-node" style="top:6%;left:50%;" data-nl-titel="Institutionele Investeerder" data-nl-body="🚪 Institutionele Toegangsdeur. Pensioenfondsen — toegang tot geblende portfolio. Dragen 1–2% af als fee aan Regiokamer en lokale fondsen." data-en-titel="Institutional Investor" data-en-body="🚪 Institutional Access Door. Pension funds — access to blended portfolio. Contribute 1–2% as fee to Regiokamer and local funds.">
+          <div class="node-dot node-inst">🏦</div><div class="node-label"><span data-nl="Inst. Inv." data-en="Inst. Inv.">Inst. Inv.</span></div>
+        </div>
+        <div class="orbit-node" style="top:50%;left:94%;" data-nl-titel="Ontwikkelingsbank" data-nl-body="🚪 Institutionele Toegangsdeur. Supranationale financiers die de brug slaan tussen globaal kapitaal en lokale impact zonder te domineren." data-en-titel="Development Bank" data-en-body="🚪 Institutional Access Door. Supranational financiers bridging global capital and local impact without dominating.">
+          <div class="node-dot node-inst">🌐</div><div class="node-label"><span data-nl="Ontwikk. bank" data-en="Dev. Bank">Ontwikk. bank</span></div>
+        </div>
+        <div class="orbit-node" style="top:94%;left:50%;" data-nl-titel="Nationale Overheid" data-nl-body="🚪 Institutionele Toegangsdeur. Nationale overheden die systeemtransities willen versnellen via betrouwbare regionale partners." data-en-titel="National Government" data-en-body="🚪 Institutional Access Door. National governments accelerating system transitions through trusted regional partners.">
+          <div class="node-dot node-inst">🏛️</div><div class="node-label"><span data-nl="Nat. Overheid" data-en="Nat. Gov.">Nat. Overheid</span></div>
+        </div>
+        <div class="orbit-node" style="top:50%;left:6%;" data-nl-titel="Vrij Kapitaal" data-nl-body="🕊️ Vrij Kapitaal. Committeert aan de transitie zelf — niet aan deals. Bewaker van de 6 kapitalen op momenten van spanning." data-en-titel="Free Capital" data-en-body="🕊️ Free Capital. Commits to the transition itself — not to deals. Guardian of the 6 capitals at moments of tension.">
+          <div class="node-dot node-inst">🕊️</div><div class="node-label"><span data-nl="Vrij Kapitaal" data-en="Free Capital">Vrij Kapitaal</span></div>
+        </div>
+      </div>
+      <div class="orbit-legend">
+        <div class="legend-item"><div class="legend-dot ld-inst"></div><span data-nl="Institutionele Cirkel" data-en="Institutional Circle">Institutionele Cirkel</span></div>
+        <div class="legend-item"><div class="legend-dot ld-inter"></div><span data-nl="Intermediaire Cirkel" data-en="Intermediary Circle">Intermediaire Cirkel</span></div>
+        <div class="legend-item"><div class="legend-dot ld-local"></div><span data-nl="Lokale Cirkel" data-en="Local Circle">Lokale Cirkel</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOTO BANNER 1 ══ -->
+<div class="foto-banner">
+  <div class="foto-banner-img" style="background-image:url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1600&q=75');"></div>
+  <div class="foto-banner-overlay"></div>
+  <div class="foto-banner-content">
+    <div class="foto-banner-tag"><span data-nl="De Regiokamer in werking" data-en="The Regiokamer in action">De Regiokamer in werking</span></div>
+    <div class="foto-banner-titel"><span data-nl="Samen eenvoudig maken<br>wat apart complex is" data-en="Making simple together<br>what is complex apart">Samen eenvoudig maken<br>wat apart complex is</span></div>
+    <div class="foto-banner-sub"><span data-nl="Partners, kapitaal en purpose komen samen in de lokale Regiokamer — de plek waar regeneratieve waarde wordt opgebouwd." data-en="Partners, capital and purpose converge in the local Regiokamer — the place where regenerative value is built.">Partners, kapitaal en purpose komen samen in de lokale Regiokamer — de plek waar regeneratieve waarde wordt opgebouwd.</span></div>
+  </div>
+</div>
+
+<!-- ══ 6 KAPITALEN ══ -->
+<div id="kapitalen" class="section section--white">
+  <div class="section-inner">
+    <div class="reveal" style="margin-bottom:3rem;">
+      <div class="eyebrow"><span data-nl="De Fundering" data-en="The Foundation">De Fundering</span></div>
+      <h2 class="h2"><span data-nl="Zes Kapitalen van Regeneratieve Waarde" data-en="Six Capitals of Regenerative Value">Zes Kapitalen van Regeneratieve Waarde</span></h2>
+      <p class="lead" style="color:var(--slate);font-size:.95rem;"><span data-nl="De Regiokamer verweven en vult de zes kapitalen aan tot een kloppende regionale compositie." data-en="The Regiokamer weaves and complements the six capitals into a coherent regional composition.">De Regiokamer verweven en vult de zes kapitalen aan tot een kloppende regionale compositie.</span></p>
+    </div>
+    <div class="kap-grid reveal rd2">
+      <div class="kap-card k1"><span class="kap-icon">💰</span><div class="kap-naam"><span data-nl="Financieel Kapitaal" data-en="Financial Capital">Financieel Kapitaal</span></div><div class="kap-desc"><span data-nl="Investeringsstromen die de transitie financieren — gestructureerd, geblend en fit for purpose voor de regio." data-en="Investment flows financing the transition — structured, blended and fit for purpose for the region.">Investeringsstromen die de transitie financieren — gestructureerd, geblend en fit for purpose voor de regio.</span></div></div>
+      <div class="kap-card k2"><span class="kap-icon">⚙️</span><div class="kap-naam"><span data-nl="Geproduceerd Kapitaal" data-en="Produced Capital">Geproduceerd Kapitaal</span></div><div class="kap-desc"><span data-nl="Infrastructuur, assets en productiecapaciteit die lokaal gebouwd en collectief beheerd worden." data-en="Infrastructure, assets and productive capacity built locally and managed collectively.">Infrastructuur, assets en productiecapaciteit die lokaal gebouwd en collectief beheerd worden.</span></div></div>
+      <div class="kap-card k3"><span class="kap-icon">🧠</span><div class="kap-naam"><span data-nl="Intellectueel Kapitaal" data-en="Intellectual Capital">Intellectueel Kapitaal</span></div><div class="kap-desc"><span data-nl="Kennis, methodologieën en leersystemen die transformatie herhaalbaar en overdraagbaar maken." data-en="Knowledge, methodologies and learning systems making transformation replicable and transferable.">Kennis, methodologieën en leersystemen die transformatie herhaalbaar en overdraagbaar maken.</span></div></div>
+      <div class="kap-card k4"><span class="kap-icon">👥</span><div class="kap-naam"><span data-nl="Menselijk Kapitaal" data-en="Human Capital">Menselijk Kapitaal</span></div><div class="kap-desc"><span data-nl="Vaardigheden, capaciteit, welzijn en eigenaarschap — de mensen die de transitie van binnenuit dragen." data-en="Skills, capacity, wellbeing and agency — the people carrying the transition from within.">Vaardigheden, capaciteit, welzijn en eigenaarschap — de mensen die de transitie van binnenuit dragen.</span></div></div>
+      <div class="kap-card k5"><span class="kap-icon">🤲</span><div class="kap-naam"><span data-nl="Sociaal & Relationeel" data-en="Social & Relational">Sociaal & Relationeel</span></div><div class="kap-desc"><span data-nl="Netwerken, vertrouwen, governance en gedeelde identiteiten die co-creatie mogelijk maken." data-en="Networks, trust, governance and shared identities enabling co-creation.">Netwerken, vertrouwen, governance en gedeelde identiteiten die co-creatie mogelijk maken.</span></div></div>
+      <div class="kap-card k6"><span class="kap-icon">🌿</span><div class="kap-naam"><span data-nl="Natuurlijk Kapitaal" data-en="Natural Capital">Natuurlijk Kapitaal</span></div><div class="kap-desc"><span data-nl="Ecosysteemgezondheid, biodiversiteit en natuurlijke hulpbronnen — de levende basis van alle waarde." data-en="Ecosystem health, biodiversity and natural resources — the living foundation of all value.">Ecosysteemgezondheid, biodiversiteit en natuurlijke hulpbronnen — de levende basis van alle waarde.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUOTE BANNER ══ -->
+<div class="quote-banner reveal">
+  <div class="quote-banner-inner">
+    <blockquote><span data-nl='"Meervoudige waarde terug verbinden met plek: zoveel als mogelijk lokaal maken, wat de basis is voor veerkracht, autonomie en welzijn."' data-en='"Reconnecting multiple value to place: making as much as possible local, which is the foundation for resilience, autonomy and wellbeing."'>"Meervoudige waarde terug verbinden met plek: zoveel als mogelijk lokaal maken, wat de basis is voor veerkracht, autonomie en welzijn."</span></blockquote>
+    <cite>— YesAndMore Propositie · Regiokamer</cite>
+  </div>
+</div>
+
+<!-- ══ TOEGANGSDEUREN ══ -->
+<div id="toegangsdeuren" class="section section--paper">
+  <div class="section-inner">
+    <div class="reveal" style="margin-bottom:3.5rem;">
+      <div class="eyebrow"><span data-nl="Sociale Architectuur" data-en="Social Architecture">Sociale Architectuur</span></div>
+      <div class="heading-accent" style="margin-bottom:1.2rem;">
+        <div class="heading-accent-bar"></div>
+        <h2 class="h2"><span data-nl="De Drie Toegangsdeuren" data-en="The Three Access Doors">De Drie Toegangsdeuren</span></h2>
+      </div>
+      <p class="lead" style="color:var(--slate);font-size:.97rem;max-width:720px;">
+        <span data-nl="Elke cirkel heeft zijn eigen dynamiek, taal en voorwaarden voor betrokkenheid. Daarom organiseert de Regiokamer drie specifieke toegangsdeuren. <strong style='color:var(--navy)'>Iedere partner contracteert zich via de voor hem gepaste toegangsdeur</strong> — en krijgt daarmee een plek om actief en constructief deel te nemen aan de transformatie." data-en="Each circle has its own dynamics, language and conditions for engagement. That is why the Regiokamer organises three specific access doors. <strong style='color:var(--navy)'>Every partner contracts through their appropriate access door</strong> — and thereby gains a place to actively and constructively participate in the transformation.">Elke cirkel heeft zijn eigen dynamiek, taal en voorwaarden voor betrokkenheid. Daarom organiseert de Regiokamer drie specifieke toegangsdeuren. <strong style="color:var(--navy)">Iedere partner contracteert zich via de voor hem gepaste toegangsdeur</strong> — en krijgt daarmee een plek om actief en constructief deel te nemen aan de transformatie.</span>
+      </p>
+    </div>
+    <div class="deuren-grid reveal rd2">
+      <!-- DEUR 1 -->
+      <div class="deur-kaart deur-1">
+        <div class="deur-foto" style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=75');"></div>
+        <div class="deur-overlay"></div><div class="deur-nr">1</div><div class="deur-icon-wrap">🚪</div>
+        <div class="deur-content">
+          <div class="deur-cirkel-label"><span data-nl="Lokale Cirkel · Binnenste Ring" data-en="Local Circle · Inner Ring">Lokale Cirkel · Binnenste Ring</span></div>
+          <div class="deur-titel"><span data-nl="De Lokale Partners Toegangsdeur" data-en="The Local Partners Access Door">De Lokale Partners Toegangsdeur</span></div>
+          <div class="deur-wie"><span data-nl="Gemeenten, burgerinitiatieven, lokale ondernemers, coöperaties" data-en="Municipalities, citizen initiatives, local entrepreneurs, cooperatives">Gemeenten, burgerinitiatieven, lokale ondernemers, coöperaties</span></div>
+          <div class="deur-scheidlijn"></div>
+          <div class="deur-criteria">
+            <div class="deur-criterium"><div class="deur-criterium-dot"></div><span data-nl="Lokaal vertegenwoordigd en gevestigd in de regio" data-en="Locally represented and based in the region">Lokaal vertegenwoordigd en gevestigd in de regio</span></div>
+            <div class="deur-criterium"><div class="deur-criterium-dot"></div><span data-nl="Belanghebbend én batenhebbend bij de transformatie" data-en="Stakeholder and beneficiary of the transformation">Belanghebbend én batenhebbend bij de transformatie</span></div>
+            <div class="deur-criterium"><div class="deur-criterium-dot"></div><span data-nl="Actief bijdragend aan de lokale Regiokamer" data-en="Actively contributing to the local Regiokamer">Actief bijdragend aan de lokale Regiokamer</span></div>
+            <div class="deur-criterium"><div class="deur-criterium-dot"></div><span data-nl="Zowel eindgebruiker als oplossingseigenaar in de eindfase" data-en="Both end-user and solution owner in the final phase">Zowel eindgebruiker als oplossingseigenaar in de eindfase</span></div>
+          </div>
+          <div class="deur-rendement"><span data-nl="🔄 Lokaal revolverend fonds als rendement" data-en="🔄 Local revolving fund as return">🔄 Lokaal revolverend fonds als rendement</span></div>
+        </div>
+      </div>
+      <!-- DEUR 2 -->
+      <div class="deur-kaart deur-2">
+        <div class="deur-foto" style="background-image:url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=800&q=75');"></div>
+        <div class="deur-overlay"></div><div class="deur-nr">2</div><div class="deur-icon-wrap">🚪</div>
+        <div class="deur-content">
+          <div class="deur-cirkel-label"><span data-nl="Intermediaire Cirkel · Middelste Ring" data-en="Intermediary Circle · Middle Ring">Intermediaire Cirkel · Middelste Ring</span></div>
+          <div class="deur-titel"><span data-nl="De Intermediaire Toegangsdeur" data-en="The Intermediary Access Door">De Intermediaire Toegangsdeur</span></div>
+          <div class="deur-wie"><span data-nl="NGO's, regionale financiers, overheidspartijen, impactorganisaties" data-en="NGOs, regional funders, government bodies, impact organisations">NGO's, regionale financiers, overheidspartijen, impactorganisaties</span></div>
+          <div class="deur-scheidlijn"></div>
+          <div class="deur-criteria">
+            <div class="deur-criterium"><div class="deur-criterium-dot"></div><span data-nl="Brug en vertaler tussen grote kapitalen en lokale noden" data-en="Bridge and translator between large capitals and local needs">Brug en vertaler tussen grote kapitalen en lokale noden</span></div>
+            <div class="deur-criterium"><div class="deur-criterium-dot"></div><span data-nl="Eigen missie koppelen aan mandaten van collega-organisaties" data-en="Connect own mission to mandates of peer organisations">Eigen missie koppelen aan mandaten van collega-organisaties</span></div>
+            <div class="deur-criterium"><div class="deur-criterium-dot"></div><span data-nl="Jaarlijkse bijdrage aan orchestratie van de Regiokamer" data-en="Annual contribution to the orchestration of the Regiokamer">Jaarlijkse bijdrage aan orchestratie van de Regiokamer</span></div>
+            <div class="deur-criterium"><div class="deur-criterium-dot"></div><span data-nl="Implementeren wat geen enkele partij alleen kan realiseren" data-en="Implement what no single party can achieve alone">Implementeren wat geen enkele partij alleen kan realiseren</span></div>
+          </div>
+          <div class="deur-rendement"><span data-nl="⚡ Impact verbinden én vermenigvuldigen" data-en="⚡ Connect and multiply impact">⚡ Impact verbinden én vermenigvuldigen</span></div>
+        </div>
+      </div>
+      <!-- DEUR 3 -->
+      <div class="deur-kaart deur-3">
+        <div class="deur-foto" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=75');"></div>
+        <div class="deur-overlay"></div><div class="deur-nr">3</div><div class="deur-icon-wrap">🚪</div>
+        <div class="deur-content">
+          <div class="deur-cirkel-label"><span data-nl="Institutionele Cirkel · Buitenste Ring" data-en="Institutional Circle · Outer Ring">Institutionele Cirkel · Buitenste Ring</span></div>
+          <div class="deur-titel"><span data-nl="De Institutionele Toegangsdeur" data-en="The Institutional Access Door">De Institutionele Toegangsdeur</span></div>
+          <div class="deur-wie"><span data-nl="Pensioenfondsen, ontwikkelingsbanken, nationale overheden, grote financiers" data-en="Pension funds, development banks, national governments, large financiers">Pensioenfondsen, ontwikkelingsbanken, nationale overheden, grote financiers</span></div>
+          <div class="deur-scheidlijn"></div>
+          <div class="deur-criteria">
+            <div class="deur-criterium"><div class="deur-criterium-dot"></div><span data-nl="Trusted party voor lokale initiatieven zonder te domineren" data-en="Trusted party for local initiatives without dominating">Trusted party voor lokale initiatieven zonder te domineren</span></div>
+            <div class="deur-criterium"><div class="deur-criterium-dot"></div><span data-nl="Fiduciary duty inbrengen als fit for purpose voor de regio" data-en="Bring fiduciary duty as fit for purpose for the region">Fiduciary duty inbrengen als fit for purpose voor de regio</span></div>
+            <div class="deur-criterium"><div class="deur-criterium-dot"></div><span data-nl="Toegang tot geblende portfolio die zelf nooit samen te stellen" data-en="Access to a blended portfolio they could never assemble alone">Toegang tot geblende portfolio die zelf nooit samen te stellen</span></div>
+            <div class="deur-criterium"><div class="deur-criterium-dot"></div><span data-nl="1–2% fee aan Regiokamer + 1–2% naar lokale revolverende fondsen" data-en="1–2% fee to Regiokamer + 1–2% to local revolving funds">1–2% fee aan Regiokamer + 1–2% naar lokale revolverende fondsen</span></div>
+          </div>
+          <div class="deur-rendement"><span data-nl="🏛️ Portfolio-toegang + meervoudig rendement" data-en="🏛️ Portfolio access + multiple returns">🏛️ Portfolio-toegang + meervoudig rendement</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="deuren-caption reveal rd3">
+      <div class="deuren-caption-icon">🏗️</div>
+      <div class="deuren-caption-tekst"><span data-nl="De drie toegangsdeuren vormen de <strong>sociale architectuur</strong> van de Regiokamer. Zij maken het mogelijk dat iedere deelnemende partij — ongeacht schaal, taal of mandaat — een <strong>actieve en constructieve rol</strong> kan spelen in het complexe samenspel van regeneratieve transformatie." data-en="The three access doors form the <strong>social architecture</strong> of the Regiokamer. They enable every participating party — regardless of scale, language or mandate — to play an <strong>active and constructive role</strong> in the complex interplay of regenerative transformation.">De drie toegangsdeuren vormen de <strong>sociale architectuur</strong> van de Regiokamer. Zij maken het mogelijk dat iedere deelnemende partij — ongeacht schaal, taal of mandaat — een <strong>actieve en constructieve rol</strong> kan spelen in het complexe samenspel van regeneratieve transformatie.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOTO BANNER 2 ══ -->
+<div class="foto-banner">
+  <div class="foto-banner-img" style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=75');background-position:center 60%;"></div>
+  <div class="foto-banner-overlay" style="background:linear-gradient(to right,rgba(26,46,66,.8) 0%,rgba(26,46,66,.3) 70%,transparent 100%);"></div>
+  <div class="foto-banner-content">
+    <div class="foto-banner-tag"><span data-nl="De Twee Stromen" data-en="The Two Flows">De Twee Stromen</span></div>
+    <div class="foto-banner-titel"><span data-nl="Purpose fit for Capitals.<br>Capitals fit for Purpose." data-en="Purpose fit for Capitals.<br>Capitals fit for Purpose.">Purpose fit for Capitals.<br>Capitals fit for Purpose.</span></div>
+    <div class="foto-banner-sub"><span data-nl="Via de toegangsdeuren stroomt waarde in twee richtingen — van regio naar kapitaal, en van kapitaal terug naar regio." data-en="Through the access doors, value flows in two directions — from region to capital, and from capital back to region.">Via de toegangsdeuren stroomt waarde in twee richtingen — van regio naar kapitaal, en van kapitaal terug naar regio.</span></div>
+  </div>
+</div>
+
+<!-- ══ STROMEN ══ -->
+<div id="stromen" class="section section--paper">
+  <div class="section-inner">
+    <div class="reveal" style="margin-bottom:3rem;">
+      <div class="eyebrow"><span data-nl="De Twee Stromen" data-en="The Two Flows">De Twee Stromen</span></div>
+      <h2 class="h2"><span data-nl="Hoe Waarde Beweegt" data-en="How Value Moves">Hoe Waarde Beweegt</span></h2>
+      <p class="lead" style="color:var(--slate);font-size:.95rem;"><span data-nl="De Regiokamer werkt met twee complementaire stromen die purpose en kapitaal verbinden." data-en="The Regiokamer works with two complementary flows that connect purpose and capital.">De Regiokamer werkt met twee complementaire stromen die purpose en kapitaal verbinden.</span></p>
+    </div>
+    <div class="reveal rd2">
+      <div class="stroom-blok">
+        <div class="stroom-label"><span data-nl="Stroom 1 — Purpose fit for Capitals" data-en="Flow 1 — Purpose fit for Capitals">Stroom 1 — Purpose fit for Capitals</span></div>
+        <div class="stroom-track">
+          <div class="stroom-node"><div class="stroom-icon">🌍</div><div class="stroom-naam"><span data-nl="Regio" data-en="Region">Regio</span></div><div class="stroom-desc"><span data-nl="Lokale behoeften, assets en kansen komen naar boven" data-en="Local needs, assets and opportunities surface">Lokale behoeften, assets en kansen komen naar boven</span></div></div>
+          <div class="stroom-pijl">›</div>
+          <div class="stroom-node"><div class="stroom-icon">🔀</div><div class="stroom-naam">Regiokamer</div><div class="stroom-desc"><span data-nl="Orchestreert, structureert en vertaalt" data-en="Orchestrates, structures and translates">Orchestreert, structureert en vertaalt</span></div></div>
+          <div class="stroom-pijl">›</div>
+          <div class="stroom-node"><div class="stroom-icon">💼</div><div class="stroom-naam"><span data-nl="Kapitalen" data-en="Capitals">Kapitalen</span></div><div class="stroom-desc"><span data-nl="Institutionele & intermediaire partners engageren" data-en="Institutional & intermediary partners engage">Institutionele & intermediaire partners engageren</span></div></div>
+        </div>
+      </div>
+      <div class="stroom-blok">
+        <div class="stroom-label"><span data-nl="Stroom 2 — Capitals fit for Purpose" data-en="Flow 2 — Capitals fit for Purpose">Stroom 2 — Capitals fit for Purpose</span></div>
+        <div class="stroom-track">
+          <div class="stroom-node"><div class="stroom-icon">💼</div><div class="stroom-naam"><span data-nl="Kapitalen" data-en="Capitals">Kapitalen</span></div><div class="stroom-desc"><span data-nl="Gestructureerde rendementen stromen terug als geblende financiering" data-en="Structured returns flow back as blended finance">Gestructureerde rendementen stromen terug als geblende financiering</span></div></div>
+          <div class="stroom-pijl">‹</div>
+          <div class="stroom-node"><div class="stroom-icon">🔀</div><div class="stroom-naam">Regiokamer</div><div class="stroom-desc"><span data-nl="Routeert waarde naar het revolverende fonds" data-en="Routes value to the revolving fund">Routeert waarde naar het revolverende fonds</span></div></div>
+          <div class="stroom-pijl">‹</div>
+          <div class="stroom-node"><div class="stroom-icon">🌿</div><div class="stroom-naam"><span data-nl="Regio" data-en="Region">Regio</span></div><div class="stroom-desc"><span data-nl="Lokaal revolverend fonds ten bate van lokale houders" data-en="Local revolving fund benefiting local holders">Lokaal revolverend fonds ten bate van lokale houders</span></div></div>
+        </div>
+      </div>
+      <div class="vrij-box">
+        <div class="vrij-box-titel"><span data-nl="🕊️ De Rol van Vrij Kapitaal" data-en="🕊️ The Role of Free Capital">🕊️ De Rol van Vrij Kapitaal</span></div>
+        <p class="lead" style="font-size:.93rem;"><span data-nl="Vrij kapitaal committeert zich aan <strong>de transitie zelf</strong> — niet aan individuele deals. Het fungeert als bewaker van de zes kapitalen, en kiest op elk moment van spanning voor transformatie boven de weg van de minste weerstand. Het rendement is geen financieel rendement — het is <strong>vermenigvuldigde regionale waarde</strong>, groeiend in diepte én volume." data-en="Free capital commits to <strong>the transition itself</strong> — not to individual deals. It acts as guardian of the six capitals, choosing transformation over the path of least resistance at every moment of tension. The return is not financial yield — it is <strong>multiplied regional value</strong>, growing in depth and volume.">Vrij kapitaal committeert zich aan <strong>de transitie zelf</strong> — niet aan individuele deals. Het fungeert als bewaker van de zes kapitalen, en kiest op elk moment van spanning voor transformatie boven de weg van de minste weerstand. Het rendement is geen financieel rendement — het is <strong>vermenigvuldigde regionale waarde</strong>, groeiend in diepte én volume.</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOTO BANNER 3 ══ -->
+<div class="foto-banner">
+  <div class="foto-banner-img" style="background-image:url('https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=1600&q=75');background-position:center 35%;"></div>
+  <div class="foto-banner-overlay" style="background:linear-gradient(to right,rgba(26,46,66,.78) 0%,rgba(26,46,66,.3) 60%,rgba(26,46,66,.1) 100%);"></div>
+  <div class="foto-banner-content">
+    <div class="foto-banner-tag"><span data-nl="Manifest · Levend Samenwerkingsplatform" data-en="Manifesto · Living Collaboration Platform">Manifest · Levend Samenwerkingsplatform</span></div>
+    <div class="foto-banner-titel"><span data-nl="Rollen die voortkomen<br>uit échte behoeften" data-en="Roles that emerge<br>from real needs">Rollen die voortkomen<br>uit échte behoeften</span></div>
+    <div class="foto-banner-sub"><span data-nl="In een Teal-organisatie heeft iedereen een stem. Autoriteit is gedistribueerd, purpose is het kompas." data-en="In a Teal organisation everyone has a voice. Authority is distributed, purpose is the compass.">In een Teal-organisatie heeft iedereen een stem. Autoriteit is gedistribueerd, purpose is het kompas.</span></div>
+  </div>
+</div>
+
+<!-- ══ MANIFEST ══ -->
+<div id="manifest" class="section section--white">
+  <div class="section-inner">
+    <div class="reveal" style="margin-bottom:3rem;">
+      <div class="eyebrow"><span data-nl="Manifest Levend Samenwerkingsplatform" data-en="Living Collaboration Platform Manifesto">Manifest Levend Samenwerkingsplatform</span></div>
+      <h2 class="h2"><span data-nl="Hoe Wij Organiseren" data-en="How We Organise">Hoe Wij Organiseren</span></h2>
+    </div>
+    <div class="manifest-intro reveal rd2">
+      <span data-nl='"Wij bouwen geen organisaties. Wij kweken levende systemen — waar purpose het centrum is, rollen voortkomen uit behoefte, en waarde gemeenschappelijk wordt gedragen."' data-en='"We do not build organisations. We grow living systems — where purpose is the centre, roles emerge from need, and value is held in common."'>"Wij bouwen geen organisaties. Wij kweken levende systemen — waar purpose het centrum is, rollen voortkomen uit behoefte, en waarde gemeenschappelijk wordt gedragen."</span>
+    </div>
+    <div class="laloux-quote reveal rd2">
+      <p><span data-nl="In een Teal-organisatie wordt de organisatie zelf gezien als een levende entiteit met een eigen richting. We voorspellen en controleren niet; we luisteren en reageren." data-en="In a Teal organisation, the organisation itself is seen as a living entity with its own sense of direction. We don't predict and control; we listen and respond.">In een Teal-organisatie wordt de organisatie zelf gezien als een levende entiteit met een eigen richting. We voorspellen en controleren niet; we luisteren en reageren.</span></p>
+      <div class="laloux-attr">— <span data-nl="Geïnspireerd door Frédéric Laloux, Reinventing Organizations · Holacracy" data-en="Inspired by Frédéric Laloux, Reinventing Organizations · Holacracy">Geïnspireerd door Frédéric Laloux, Reinventing Organizations · Holacracy</span></div>
+    </div>
+
+    <div class="reveal rd3" style="margin-bottom:3.5rem;">
+      <div class="blok-titel"><div class="blok-titel-dot"></div><span data-nl="Organiserende Principes" data-en="Organising Principles">Organiserende Principes</span></div>
+      <div class="principe-rij"><div class="principe-num">01</div><div class="principe-tekst"><span data-nl="<strong>Purpose als centrum.</strong> Elke cirkel, rol en beslissing is verankerd in de missie: waarde verbinden met plek. Purpose is geen statement — het is ons governance-mechanisme." data-en="<strong>Purpose at the centre.</strong> Every circle, role and decision is anchored in the mission: connecting value to place. Purpose is not a statement — it is our governance mechanism."><strong>Purpose als centrum.</strong> Elke cirkel, rol en beslissing is verankerd in de missie: waarde verbinden met plek. Purpose is geen statement — het is ons governance-mechanisme.</span></div></div>
+      <div class="principe-rij"><div class="principe-num">02</div><div class="principe-tekst"><span data-nl="<strong>Rollen, geen functietitels.</strong> Rollen ontstaan uit spanningen en behoeften. Iedereen kan meerdere rollen vervullen over cirkels heen. Rollen zijn expliciet, gedocumenteerd en gedistribueerd — nooit geconcentreerd." data-en="<strong>Roles, not job titles.</strong> Roles emerge from tensions and needs. Everyone can hold multiple roles across circles. Roles are explicit, documented and distributed — never concentrated."><strong>Rollen, geen functietitels.</strong> Rollen ontstaan uit spanningen en behoeften. Iedereen kan meerdere rollen vervullen over cirkels heen. Rollen zijn expliciet, gedocumenteerd en gedistribueerd — nooit geconcentreerd.</span></div></div>
+      <div class="principe-rij"><div class="principe-num">03</div><div class="principe-tekst"><span data-nl="<strong>Gedistribueerde autoriteit.</strong> Governance wordt verwerkt via cirkels. Geen enkele actor domineert. Elke cirkel heeft de bevoegdheid te handelen binnen haar domein — zonder toestemming van bovenaf." data-en="<strong>Distributed authority.</strong> Governance is processed through circles. No single actor dominates. Each circle has the authority to act within its domain — without seeking permission from above."><strong>Gedistribueerde autoriteit.</strong> Governance wordt verwerkt via cirkels. Geen enkele actor domineert. Elke cirkel heeft de bevoegdheid te handelen binnen haar domein — zonder toestemming van bovenaf.</span></div></div>
+      <div class="principe-rij"><div class="principe-num">04</div><div class="principe-tekst"><span data-nl="<strong>Spanningen drijven evolutie.</strong> Als iets niet klopt, benoemen we de spanning en verwerken die tot een voorstel. Conflict is geen disfunctie — het is de motor van organisatorisch leren." data-en="<strong>Tensions drive evolution.</strong> When something feels off, we name the tension and process it into a proposal. Conflict is not dysfunction — it is the engine of organisational learning."><strong>Spanningen drijven evolutie.</strong> Als iets niet klopt, benoemen we de spanning en verwerken die tot een voorstel. Conflict is geen disfunctie — het is de motor van organisatorisch leren.</span></div></div>
+      <div class="principe-rij"><div class="principe-num">05</div><div class="principe-tekst"><span data-nl="<strong>Radicale transparantie.</strong> Financiën, beslissingen, governance en rolverantwoordelijkheden zijn zichtbaar voor alle leden. Transparantie bouwt het vertrouwen dat kapitaal niet kan kopen." data-en="<strong>Radical transparency.</strong> Finances, decisions, governance and role accountabilities are visible to all members. Transparency builds the trust that capital cannot buy."><strong>Radicale transparantie.</strong> Financiën, beslissingen, governance en rolverantwoordelijkheden zijn zichtbaar voor alle leden. Transparantie bouwt het vertrouwen dat kapitaal niet kan kopen.</span></div></div>
+      <div class="principe-rij"><div class="principe-num">06</div><div class="principe-tekst"><span data-nl="<strong>Hele mensen, geen middelen.</strong> We brengen ons volledige zelf — intuïtie, creativiteit, waarden — in ons werk. Welzijn en zingeving zijn geen trade-off met prestaties; zij zijn de basis ervan." data-en="<strong>Whole persons, not resources.</strong> We bring our full selves — intuition, creativity, values — to our work. Wellbeing and meaning are not trade-offs against performance; they are its foundation."><strong>Hele mensen, geen middelen.</strong> We brengen ons volledige zelf — intuïtie, creativiteit, waarden — in ons werk. Welzijn en zingeving zijn geen trade-off met prestaties; zij zijn de basis ervan.</span></div></div>
+      <div class="principe-rij"><div class="principe-num">07</div><div class="principe-tekst"><span data-nl="<strong>Waarde stroomt naar de commons.</strong> Rendementen worden gedistribueerd in revolverende fondsen in eigendom van regio's. Winst is een gezondheidsmaat, geen bestaansdoel." data-en="<strong>Value flows to the commons.</strong> Returns are distributed into revolving funds owned by regions. Profit is a measure of health, not the purpose of existence."><strong>Waarde stroomt naar de commons.</strong> Rendementen worden gedistribueerd in revolverende fondsen in eigendom van regio's. Winst is een gezondheidsmaat, geen bestaansdoel.</span></div></div>
+      <div class="principe-rij"><div class="principe-num">08</div><div class="principe-tekst"><span data-nl="<strong>Lokaal is de eenheid van veerkracht.</strong> Beslissingen worden zo dicht mogelijk bij de grond genomen. De Regiokamer orchestreert — zij dicteert niet. Regio's leiden hun eigen transformatie." data-en="<strong>Local is the unit of resilience.</strong> Decisions are made as close to the ground as possible. The Regiokamer orchestrates — it does not dictate. Regions lead their own transformation."><strong>Lokaal is de eenheid van veerkracht.</strong> Beslissingen worden zo dicht mogelijk bij de grond genomen. De Regiokamer orchestreert — zij dicteert niet. Regio's leiden hun eigen transformatie.</span></div></div>
+    </div>
+
+    <div class="reveal rd3" style="margin-bottom:3.5rem;">
+      <div class="blok-titel"><div class="blok-titel-dot"></div><span data-nl="Kernrollen per Toegangsdeur" data-en="Core Roles per Access Door">Kernrollen per Toegangsdeur</span></div>
+      <div class="rollen-grid">
+        <div class="rol-kaart rk-kern"><div class="rol-icon">🎼</div><div class="rol-naam"><span data-nl="Orchestrator" data-en="Orchestrator">Orchestrator</span></div><div class="rol-badge">Regiokamer <span data-nl="Kern" data-en="Core">Kern</span></div><div class="rol-desc"><span data-nl="Houdt de architectuur van het gehele platform. Zorgt dat de drie cirkels verbonden zijn, toegangsdeuren functioneren en de portfolio coherent is. Faciliteert zelfbeschikking van regio's." data-en="Holds the architecture of the entire platform. Ensures the three circles are connected, access doors function and the portfolio is coherent. Facilitates regional self-determination.">Houdt de architectuur van het gehele platform. Zorgt dat de drie cirkels verbonden zijn, toegangsdeuren functioneren en de portfolio coherent is. Faciliteert zelfbeschikking van regio's.</span></div></div>
+        <div class="rol-kaart rk-kern"><div class="rol-icon">🔗</div><div class="rol-naam"><span data-nl="Portfoliocomponist" data-en="Portfolio Composer">Portfoliocomponist</span></div><div class="rol-badge">Regiokamer <span data-nl="Kern" data-en="Core">Kern</span></div><div class="rol-desc"><span data-nl="Vertaalt lokale kansen naar investeerbare, geblende portfolio's. Verweven de zes kapitalen. Overbrugt de taal van regio's en kapitaalmarkten." data-en="Translates local opportunities into investable, blended portfolios. Weaves the six capitals together. Bridges the language of regions and capital markets.">Vertaalt lokale kansen naar investeerbare, geblende portfolio's. Verweven de zes kapitalen. Overbrugt de taal van regio's en kapitaalmarkten.</span></div></div>
+        <div class="rol-kaart rk-local"><div class="rol-icon">🌱</div><div class="rol-naam"><span data-nl="Regionale Rentmeester" data-en="Regional Steward">Regionale Rentmeester</span></div><div class="rol-badge"><span data-nl="Lokale Cirkel" data-en="Local Circle">Lokale Cirkel</span></div><div class="rol-desc"><span data-nl="Ingebed in de regio. Houdt relaties met lokale stakeholders, co-creëert de lokale Regiokamer en zorgt dat lokale belangen worden vertegenwoordigd en beschermd." data-en="Embedded in the region. Holds relationships with local stakeholders, co-creates the local Regiokamer and ensures local interests are represented and protected.">Ingebed in de regio. Houdt relaties met lokale stakeholders, co-creëert de lokale Regiokamer en zorgt dat lokale belangen worden vertegenwoordigd en beschermd.</span></div></div>
+        <div class="rol-kaart rk-local"><div class="rol-icon">🏘️</div><div class="rol-naam"><span data-nl="Lokale Verbinder" data-en="Local Connector">Lokale Verbinder</span></div><div class="rol-badge"><span data-nl="Lokale Cirkel" data-en="Local Circle">Lokale Cirkel</span></div><div class="rol-desc"><span data-nl="Activeert netwerken binnen de gemeenschap. Identificeert kansen, bevordert initiatieven en zorgt dat voordelen terugvloeien naar lokale handen." data-en="Activates networks within the community. Identifies opportunities, champions initiatives and ensures benefits flow back into local hands.">Activeert netwerken binnen de gemeenschap. Identificeert kansen, bevordert initiatieven en zorgt dat voordelen terugvloeien naar lokale handen.</span></div></div>
+        <div class="rol-kaart rk-inter"><div class="rol-icon">🌉</div><div class="rol-naam"><span data-nl="Domeinbrug" data-en="Domain Bridge">Domeinbrug</span></div><div class="rol-badge"><span data-nl="Intermediaire Cirkel" data-en="Intermediary Circle">Intermediaire Cirkel</span></div><div class="rol-desc"><span data-nl="Verbindt een specifiek thematisch mandaat aan de regionale portfolio. Samen bereiken wat niemand alleen kan." data-en="Connects a specific thematic mandate to the regional portfolio. Achieving together what none can achieve alone.">Verbindt een specifiek thematisch mandaat aan de regionale portfolio. Samen bereiken wat niemand alleen kan.</span></div></div>
+        <div class="rol-kaart rk-inter"><div class="rol-icon">⚖️</div><div class="rol-naam"><span data-nl="Beleidsanker" data-en="Policy Anchor">Beleidsanker</span></div><div class="rol-badge"><span data-nl="Intermediaire Cirkel" data-en="Intermediary Circle">Intermediaire Cirkel</span></div><div class="rol-desc"><span data-nl="Levert legitimiteit, regelgevingskennis en publieke governance-capaciteit. Stelt de portfolio in staat beleidskaders te benutten die de transitie versnellen." data-en="Provides legitimacy, regulatory knowledge and public governance capacity. Enables the portfolio to leverage policy frameworks that accelerate the transition.">Levert legitimiteit, regelgevingskennis en publieke governance-capaciteit. Stelt de portfolio in staat beleidskaders te benutten die de transitie versnellen.</span></div></div>
+        <div class="rol-kaart rk-inst"><div class="rol-icon">🏦</div><div class="rol-naam"><span data-nl="Kapitaalpartner" data-en="Capital Partner">Kapitaalpartner</span></div><div class="rol-badge"><span data-nl="Institutionele Cirkel" data-en="Institutional Circle">Institutionele Cirkel</span></div><div class="rol-desc"><span data-nl="Levert grootschalig kapitaal met fiduciaire verantwoordelijkheid. Draagt 1–2% af als structurele bijdrage aan de Regiokamer en lokale revolverende fondsen." data-en="Provides large-scale capital with fiduciary accountability. Contributes 1–2% as structural support to the Regiokamer and local revolving funds.">Levert grootschalig kapitaal met fiduciaire verantwoordelijkheid. Draagt 1–2% af als structurele bijdrage aan de Regiokamer en lokale revolverende fondsen.</span></div></div>
+        <div class="rol-kaart rk-vrij"><div class="rol-icon">🕊️</div><div class="rol-naam"><span data-nl="Bewaker Vrij Kapitaal" data-en="Free Capital Guardian">Bewaker Vrij Kapitaal</span></div><div class="rol-badge"><span data-nl="Vrij Kapitaal" data-en="Free Capital">Vrij Kapitaal</span></div><div class="rol-desc"><span data-nl="Committeert kapitaal aan de transitie, niet aan deals. Fungeert als schildwacht op momenten van spanning. Houdt gedeelde beslissingsrechten over de revolverende commons." data-en="Commits capital to the transition, not to deals. Acts as sentinel at moments of tension. Holds shared decision rights over the revolving commons.">Committeert kapitaal aan de transitie, niet aan deals. Fungeert als schildwacht op momenten van spanning. Houdt gedeelde beslissingsrechten over de revolverende commons.</span></div></div>
+      </div>
+    </div>
+
+    <div class="reveal rd4">
+      <div class="blok-titel"><div class="blok-titel-dot"></div><span data-nl="Design Lab Principes in de Praktijk" data-en="Design Lab Principles in Practice">Design Lab Principes in de Praktijk</span></div>
+      <div class="principe-rij"><div class="principe-num">DL</div><div class="principe-tekst"><span data-nl="<strong>Prototypeer voor je plant.</strong> Elke nieuwe regionale samenwerking start als een minimaal levensvatbare collaboratie. We leren door te doen, niet door te voorspellen." data-en="<strong>Prototype before you plan.</strong> Every new regional engagement starts as a minimum viable collaboration. We learn by doing, not by predicting."><strong>Prototypeer voor je plant.</strong> Elke nieuwe regionale samenwerking start als een minimaal levensvatbare collaboratie. We leren door te doen, niet door te voorspellen.</span></div></div>
+      <div class="principe-rij"><div class="principe-num">DL</div><div class="principe-tekst"><span data-nl="<strong>De gebruiker is de regio.</strong> Partners dienen de zelfbepaalde doelen van de regio — niet hun eigen institutionele belangen. We ontwerpen mét, niet vóór." data-en="<strong>The user is the region.</strong> Partners serve the region's self-determined goals — not their own institutional interests. We design with, not for."><strong>De gebruiker is de regio.</strong> Partners dienen de zelfbepaalde doelen van de regio — niet hun eigen institutionele belangen. We ontwerpen mét, niet vóór.</span></div></div>
+      <div class="principe-rij"><div class="principe-num">DL</div><div class="principe-tekst"><span data-nl="<strong>Maak het systeem zichtbaar.</strong> We gebruiken visuele modellen en gedeelde dashboards om complexiteit leesbaar te maken — zodat elke deelnemer er vol vertrouwen door kan navigeren." data-en="<strong>Make the system visible.</strong> We use visual models and shared dashboards to make complexity legible — so every participant can navigate it with confidence."><strong>Maak het systeem zichtbaar.</strong> We gebruiken visuele modellen en gedeelde dashboards om complexiteit leesbaar te maken — zodat elke deelnemer er vol vertrouwen door kan navigeren.</span></div></div>
+      <div class="principe-rij"><div class="principe-num">DL</div><div class="principe-tekst"><span data-nl="<strong>Faal vooruit, leer snel.</strong> Spanningen, fouten en doodlopende wegen zijn data. We debrieven, passen aan en verbeteren de architectuur met elke samenwerking." data-en="<strong>Fail forward, learn fast.</strong> Tensions, mistakes and dead ends are data. We debrief, adapt and improve the architecture with every engagement."><strong>Faal vooruit, leer snel.</strong> Spanningen, fouten en doodlopende wegen zijn data. We debrieven, passen aan en verbeteren de architectuur met elke samenwerking.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">Yes&More</div>
+  <div class="footer-tagline"><span data-nl="Samen eenvoudig maken wat apart complex is." data-en="Making simple together what is complex apart.">Samen eenvoudig maken wat apart complex is.</span></div>
+  <div class="footer-divider"></div>
+  <div class="footer-note"><span data-nl="Levend Werkmodel · Levend Samenwerkingsplatform · © 2025 YesAndMore" data-en="Living Operating Model · Living Collaboration Platform · © 2025 YesAndMore">Levend Werkmodel · Levend Samenwerkingsplatform · © 2025 YesAndMore</span></div>
+</footer>
+
+<script>
+// ── TAAL SYSTEEM ──
+let huidigetaal = 'nl';
+
+function setLang(taal) {
+  huidigetaal = taal;
+  document.documentElement.lang = taal;
+
+  // Knoppen updaten
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.toLowerCase() === taal);
+  });
+
+  // Alle [data-nl] en [data-en] spans updaten
+  document.querySelectorAll('[data-nl]').forEach(el => {
+    const tekst = el.getAttribute('data-' + taal);
+    if (tekst !== null) el.innerHTML = tekst;
+  });
+
+  // Orbit tooltips: data-nl-titel / data-en-titel etc.
+  document.querySelectorAll('.orbit-node').forEach(node => {
+    node.dataset.titel = node.getAttribute('data-' + taal + '-titel') || node.dataset.titel;
+    node.dataset.body  = node.getAttribute('data-' + taal + '-body')  || node.dataset.body;
+  });
+
+  // Paginatitel
+  document.title = taal === 'nl'
+    ? 'Yes&More — Levend Werkmodel'
+    : 'Yes&More — Living Operating Model';
+}
+
+// ── SCROLL ──
+function scrollNaar(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('zichtbaar'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(r => observer.observe(r));
+
+// ── TOOLTIP ──
+const tooltip = document.getElementById('tooltip');
+const ttTitel = document.getElementById('tt-titel');
+const ttBody  = document.getElementById('tt-body');
+
+document.querySelectorAll('.orbit-node').forEach(node => {
+  // Init dataset from current lang attrs
+  node.dataset.titel = node.getAttribute('data-nl-titel');
+  node.dataset.body  = node.getAttribute('data-nl-body');
+
+  node.addEventListener('mouseenter', () => {
+    ttTitel.textContent = node.dataset.titel;
+    ttBody.textContent  = node.dataset.body;
+    tooltip.classList.add('visible');
+  });
+  node.addEventListener('mousemove', e => {
+    tooltip.style.left = (e.clientX + 18) + 'px';
+    tooltip.style.top  = (e.clientY - 10) + 'px';
+  });
+  node.addEventListener('mouseleave', () => tooltip.classList.remove('visible'));
+});
+</script>
+</body>
+</html>
